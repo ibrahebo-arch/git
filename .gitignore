@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Large / machine-specific artifacts not needed to run the app
+*.zip
+image.png
+Project_Illustrated_Report.xlsx
+Project_Illustrated_Report+inspected.xlsx
+streamlit_output.xlsx
+temp_*.py
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,26 @@
+0,1
+Limitations and Roadmap,
+,
+Current limitations,
+Hardcoded absolute paths,PDF/Excel inputs and the output folder are pinned to a single user path. Must be edited per machine.
+Cache key mismatch risk,save_result and normalize_key use slightly different key formats. Some saves may not be reused as intended.
+OCR fragility,"PDF parsing depends on scan quality, page numbers, and table layout. Format drift can break extraction."
+Rigid column indices,Excel parsers assume fixed column positions. Source-file changes can silently corrupt results.
+Minimal validation,Inputs are converted to float but not range-checked. GUI does not yet enforce engineering bounds.
+Local heuristic sizing,"Diameter selection is greedy per segment, not a global optimization across the network."
+Single-temperature assumption,"Each segment uses an upstream T; condensation, heat loss along the line, and reheat are not modeled."
+,
+Suggested engineering improvements,
+Config-driven paths,Move file paths and constants into a YAML/JSON config; allow relative paths from project root.
+Requirements + setup,"Add requirements.txt, README, and a check script verifying Tesseract and Poppler availability."
+Unified cache API,Single normalize_key used by both load and save. Add unit tests for cache hits.
+Structured logging,"Replace prints with a logger including case, segment, and step context."
+Engineering validations,"Range and unit checks for pressures, flows, dimensions; warnings for unrealistic combinations."
+Automated tests,"Unit tests for interpolation, Churchill friction, BFS, case activation, and end-to-end smoke tests."
+,
+Path to a stronger AI-grade system,
+Data-driven correction,Train a residual model on measured vs predicted pressures to learn roughness/friction corrections automatically.
+Global optimization,Replace the 18 -> 20 -> 24 try-loop with a true optimizer minimizing total cost under pressure constraints.
+Anomaly detection,"Flag implausible flow, pressure, or property values before they propagate into the solver."
+Surrogate modeling,Train a regression/neural surrogate on solver outputs for near-instant what-if analyses.
+Scenario reasoning agent,"LLM/agent layer over the solver to explain results, propose remediation, and run interactive what-ifs."

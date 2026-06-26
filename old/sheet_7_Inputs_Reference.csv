@@ -1,0 +1,38 @@
+0,1,2,3
+Inputs Reference,,,
+,,,
+Boiler inputs,,,
+Variable,Default value,Unit,Meaning
+pressureA,225,psig,Boiler A discharge pressure.
+pressureB,235,psig,Boiler B discharge pressure.
+massflowA,700000,lb/hr,Boiler A total flow capacity.
+massflowB,680000,lb/hr,Boiler B total flow capacity.
+,,,
+Building inputs,,,
+Variable,Default value,Unit,Meaning
+massflow1..7,varies,lb/hr,Steam demand at each building.
+pressure1..7,varies,psig,Minimum required pressure at each building.
+,,,
+Pipe geometry inputs,,,
+Variable,Default value,Unit,Meaning
+lengthAto5 / lengthAto2,3000 / 4000,ft,Pipe runs from Boiler A.
+lengthBto3 / lengthBto6,3000 / 6000,ft,Pipe runs from Boiler B.
+length2to1 / length2to4,9000 / 3500,ft,Inter-building runs from Bldg 2.
+length1to3 / length4to3,4000 / 5000,ft,Inter-building runs to Bldg 3.
+length4to6 / length4to5,3500 / 8000,ft,Inter-building runs from Bldg 4.
+length5to7 / length7to6,4000 / 7000,ft,Loop-closing runs.
+,,,
+Fitting and material constants,,,
+Variable,Default value,Unit,Meaning
+gatevalve_ld,7,L/D,Equivalent length ratio for gate valves.
+elbow_ld,30,L/D,Equivalent length ratio for elbows.
+roughness,0.05e-3,m,Absolute pipe roughness.
+alpha,7e-6,1/F,Thermal expansion coefficient (steel approx).
+,,,
+External files,,,
+Path variable,Default file,Format,Used for
+path_temp,appendix2_englishunits_1.pdf,PDF,Saturation T from saturated-water pressure table.
+path_density,appendix2_englishunits_1.pdf,PDF,"Specific volumes v_f, v_g -> density."
+path_viscosity,htappendix01.pdf,PDF,"SI viscosity table (page 14), converted to imperial."
+path_loops,pipe extension.xlsx,XLSX,"Expansion-loop H, W ranges by nominal size."
+path_sch,PipeData.xlsx,XLSX,"Nominal, schedule, and inner radius."

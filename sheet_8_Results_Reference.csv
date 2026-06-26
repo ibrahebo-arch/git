@@ -1,0 +1,38 @@
+0,1,2
+Results Reference (Columns Produced),,
+,,
+Expansion_Leq sheet,,
+Column,Unit,Meaning
+Case,,Operating case label.
+From / To,,Endpoints of the pipe segment.
+Status,,ACTIVE or INACTIVE under this case.
+L_ft,ft,Physical pipe length.
+T_F,F,Steam temperature assumed in the segment.
+DeltaL_ft,ft,Thermal elongation.
+Loops,-,Number of U-shaped expansion loops chosen.
+H_ft / W_ft,ft,Loop dimensions from the expansion-loop table.
+Nominal / Schedule,in / -,Selected pipe size and schedule.
+D_in / D_ft,in / ft,Inner diameter from the catalog.
+Leq_ft,ft,Equivalent length with fittings included.
+,,
+Hydraulics sheet,,
+Column,Unit,Meaning
+Case,,Operating case label.
+From / To,,Endpoints of the pipe segment.
+Local_T_F,F,Steam temperature at pipe inlet.
+m_dot_lb_hr,lb/hr,Aggregated mass flow through this pipe.
+P_in_psig,psig,Inlet pressure (parent node).
+v_ft_s,ft/s,Steam velocity.
+Re,-,Reynolds number.
+"A, B",-,Churchill intermediate terms.
+f,-,Darcy friction factor.
+dP_psi,psi,Pressure drop along the pipe.
+P_out_psig,psig,Outlet pressure (P_in for downstream pipe).
+D_ft,ft,Selected diameter after the 18/20/24 logic.
+,,
+Output files,,
+File,Type,Contents
+Case A_results.xlsx / B / C,XLSX,Two sheets: Expansion_Leq and Hydraulics for that case.
+Case A_map.png / B / C,PNG,Network diagram colored by activity for that case.
+All_Cases_Summary.xlsx,XLSX,Concatenated Expansion_All and Hydraulics_All across all cases.
+final_results_cache.json,JSON,Cached steam property lookups keyed by pressure and quality.

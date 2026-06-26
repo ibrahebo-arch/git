@@ -1,0 +1,39 @@
+0,1,2
+Modules & Functions Map,,
+,,
+smartlogic.py,,
+Function,Category,Responsibility
+normalize_key,Cache,Deterministic cache key from pressure (and quality).
+load_results / save_result,Cache,Read/write the JSON property cache.
+finding_the_temp,Property,Saturation temperature from the PDF pressure table.
+finding_the_density,Property,Specific volume / density with optional quality x.
+finding_the_viscosity,Property,Viscosity from the SI table (page 14) with unit conversion.
+finding_the_sch,Catalog,Schedule lookup by inner radius from PipeData.xlsx.
+finding_expansion_loop,Catalog,"H, W for expansion loops from pipe extension.xlsx."
+get_fluid_props,Property,"One-call wrapper returning (T, rho, mu) for a given pressure."
+build_active_graph,Topology,Adjacency list of pipes active for the case.
+find_path,Graph,BFS pathfinder from boiler to a building.
+compute_pipe_flows,Flow,Accumulates mass flow on every pipe along load paths.
+pick_nominal_and_schedule,Sizing,"Restricts nominal selection to 18, 20, 24 in."
+choose_loop_for_deltaL,Sizing,"Selects number of expansion loops and their H, W."
+compute_expansion_for_pipe,Sizing,"Combines thermal expansion, loop choice, and L_eq."
+hydraulics_for_pipe,Hydraulics,"Velocity, Re, Churchill A/B, f, dP, P_out."
+ai_decision_agent,Decision,Tries 18 -> 20 -> 24 in until P_out >= P_min.
+build_expansion_table_for_case,Reporting,Builds the Expansion_Leq DataFrame for one case.
+build_hydraulics_table_for_case,Reporting,Builds the Hydraulics DataFrame for one case.
+draw_case_map,Visualization,Renders the case PNG map.
+run_all_cases,Orchestration,Runs all cases and writes per-case + summary outputs.
+,,
+steam_gui.py,,
+Class / method,Category,Responsibility
+SolverThread,Thread,Runs run_all_cases() off the UI thread.
+MainWindow.__init__,UI,Builds the tabbed window and snapshots defaults.
+_snapshot_globals,State,Captures editable globals from smartlogic for reset.
+_restore_globals,State,Restores original globals on reset.
+_build_buildings_tab,UI,Editable table of building flows and minimum pressures.
+_build_pipes_tab,UI,Editable table of pipe lengths.
+_build_boilers_tab,UI,Editable table of boiler pressures and flows.
+_build_results_tab,UI,"Status, log, progress bar, open-results-folder button."
+run_simulation,Action,"Reads edits, writes to smartlogic globals, starts solver thread."
+solver_done / solver_error,Action,Handles solver completion or errors.
+open_results_folder,Action,Opens the results folder in Explorer.
