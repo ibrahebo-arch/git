@@ -1,9 +1,11 @@
 """
 Check daily bundle dump for issues and write a two-sheet Excel report.
 
-Usage (Windows, from a command prompt):
+Usage (Windows):
+    Double-click run_check.bat, or from a command prompt:
     pip install pandas openpyxl
-    python check_dump_daily.py "C:\\Users\\ibrahim.deia\\Downloads\\check dump daily.csv"
+    python check_dump_daily.py
+With no argument it reads DEFAULT_CSV below. Pass another path to check a different file.
 
 Output: "<input name> - issues.xlsx" next to the CSV.
 
@@ -35,6 +37,8 @@ import pandas as pd
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+DEFAULT_CSV = r"C:\Users\ibrahim.deia\Downloads\check dump daily.csv"
+
 WIDE_COL = re.compile(r"^(\d{4}-\d{2}-\d{2})_(initial|current|used)$", re.IGNORECASE)
 MISSING_TEXT = {"", "notfound", "not found", "null", "none", "nan", "\\n"}
 KINDS = ("initial", "current", "used")
@@ -60,7 +64,17 @@ def to_number(value):
 
 def load(path):
     """Return (bundles, dates, data) where data[bundle][date][kind] = float or None."""
-    df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    df = None
+    for enc in ("utf-8-sig", "cp1256", "cp1252"):
+        try:
+            # sep=None sniffs comma, semicolon or tab separators.
+            df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding=enc,
+                             sep=None, engine="python")
+            break
+        except UnicodeDecodeError:
+            continue
+    if df is None:
+        sys.exit(f"Could not read {path}: unknown text encoding.")
     df.columns = [c.strip() for c in df.columns]
     lower = {c.lower(): c for c in df.columns}
 
@@ -179,9 +193,9 @@ def style_sheet(ws, n_lead, dates):
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    src = Path(sys.argv[1])
+    src = Path(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_CSV)
+    if not src.is_file():
+        sys.exit(f"File not found: {src}\nCheck the name and folder, or pass the path as an argument.")
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else src.with_name(f"{src.stem} - issues.xlsx")
 
     bundles, dates, data = load(src)
